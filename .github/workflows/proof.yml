@@ -1,0 +1,54 @@
+name: proof
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prove:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: build the module and the harness
+        run: |
+          dotnet build src/Ofag.ScreenMonitor/Ofag.ScreenMonitor.csproj -c Release
+          dotnet build harness/Ofag.ScreenMonitor.Proof/Ofag.ScreenMonitor.Proof.csproj -c Release
+
+      - name: run the portable checks
+        run: dotnet run --project tools/LogicCheck/LogicCheck.csproj -c Release
+
+      - name: run the proof on a real window
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'proof'
+          $exe = 'harness/Ofag.ScreenMonitor.Proof/bin/Release/net8.0-windows/Ofag.ScreenMonitor.Proof.exe'
+          if (-not (Test-Path $exe)) { throw "harness exe not found at $exe" }
+          & $exe $out
+          $code = $LASTEXITCODE
+          Write-Host "harness exit code: $code"
+          if (Test-Path (Join-Path $out 'proof.json')) {
+            Get-Content (Join-Path $out 'proof.json') -Raw | Write-Host
+          }
+          if (Test-Path (Join-Path $out 'crash.txt')) {
+            Write-Host '--- crash.txt ---'
+            Get-Content (Join-Path $out 'crash.txt') -Raw | Write-Host
+          }
+          exit $code
+
+      - name: keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-evidence
+          path: ${{ runner.temp }}/proof
+          if-no-files-found: warn
+          retention-days: 30
