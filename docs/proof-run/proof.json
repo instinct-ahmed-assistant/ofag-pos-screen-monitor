@@ -1,5 +1,5 @@
 {
-  "GeneratedUtc": "2026-12-22T15:13:07.0742953Z",
+  "GeneratedUtc": "2026-12-22T15:15:18.375421Z",
   "Environment": {
     "os": "Microsoft Windows NT 10.0.20348.0",
     "screen": "1024x768",
@@ -28,7 +28,7 @@
         "frame 01 region: [26,174 420x32] ControlType.Edit \u0027(unnamed)\u0027 (IsPassword=true)",
         "frame 02 region: [26,174 420x32] ControlType.Edit \u0027(unnamed)\u0027 (IsPassword=true)",
         "frame 03 region: [26,174 420x32] ControlType.Edit \u0027(unnamed)\u0027 (IsPassword=true)",
-        "stored as a recording: 2026-12-22\\151311_025.png (23761 bytes)"
+        "stored as a recording: 2026-12-22\\151522_243.png (23761 bytes)"
       ]
     },
     {
@@ -42,9 +42,9 @@
         "retentionDays": 1
       },
       "Evidence": [
-        "before: 151311_068.png, 031311_068.png, 151311_068.png",
-        "deleted: 151311_068.png",
-        "kept: 031311_068.png, 151311_068.png",
+        "before: 151522_289.png, 031522_289.png, 151522_289.png",
+        "deleted: 151522_289.png",
+        "kept: 031522_289.png, 151522_289.png",
         "older-than-window file exists afterwards: False",
         "1 day accepted: True; 365 days accepted: True; 0 rejected: True; 366 rejected: True"
       ]
@@ -72,12 +72,12 @@
         "no key /api/recordings -\u003E 403",
         "owner /frame.png -\u003E 200, image/png, 5743 bytes",
         "cashier /frame.png -\u003E 403",
-        "audit 15:13:11 watch_granted owner: GET /api/recordings",
-        "audit 15:13:11 watch_granted manager: GET /api/recordings",
-        "audit 15:13:11 watch_denied cashier: GET /api/recordings refused: the owner has not given this person the watch permission",
-        "audit 15:13:11 watch_denied (anonymous): GET /api/recordings refused: no watch key supplied",
-        "audit 15:13:11 watch_granted owner: GET /frame.png",
-        "audit 15:13:11 watch_denied cashier: GET /frame.png refused: the owner has not given this person the watch permission"
+        "audit 15:15:22 watch_granted owner: GET /api/recordings",
+        "audit 15:15:22 watch_granted manager: GET /api/recordings",
+        "audit 15:15:22 watch_denied cashier: GET /api/recordings refused: the owner has not given this person the watch permission",
+        "audit 15:15:22 watch_denied (anonymous): GET /api/recordings refused: no watch key supplied",
+        "audit 15:15:22 watch_granted owner: GET /frame.png",
+        "audit 15:15:22 watch_denied cashier: GET /frame.png refused: the owner has not given this person the watch permission"
       ]
     },
     {
