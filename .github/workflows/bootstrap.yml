@@ -85,9 +85,12 @@ jobs:
             New-Item -ItemType Directory -Force -Path 'docs/proof-run' | Out-Null
             Copy-Item (Join-Path $out 'proof.json') 'docs/proof-run/proof.json' -Force
           }
+          $ignore = @('bin/', 'obj/', '*.user', '.vs/')
+          Set-Content -Path .gitignore -Value $ignore -Encoding utf8
           git config user.name "ofag-build"
           git config user.email "ofag-build@users.noreply.github.com"
           git checkout -B main
+          git rm -r -q --cached --ignore-unmatch harness/Ofag.ScreenMonitor.Proof/bin harness/Ofag.ScreenMonitor.Proof/obj src/Ofag.ScreenMonitor/bin src/Ofag.ScreenMonitor/obj tools/LogicCheck/bin tools/LogicCheck/obj
           git add -A
           git -c core.autocrlf=false commit -m "Screen monitor module, proof harness, CI, and the proof run it passed"
           git log --oneline -3
