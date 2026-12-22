@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Ofag.ScreenMonitor - the pharmacy POS screen monitoring and recording module.
+    Self-contained: no reference to the harness, the POS app, or any NuGet package.
+    Target is net8.0-windows because it drives Win32 GDI capture and UI Automation.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Ofag.ScreenMonitor</AssemblyName>
+    <RootNamespace>Ofag.ScreenMonitor</RootNamespace>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- UI Automation client assemblies live in the WindowsDesktop shared framework. -->
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WPF" />
+  </ItemGroup>
+
+</Project>

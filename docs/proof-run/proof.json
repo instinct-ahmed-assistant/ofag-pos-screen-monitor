@@ -1,0 +1,91 @@
+{
+  "GeneratedUtc": "2026-12-22T15:13:07.0742953Z",
+  "Environment": {
+    "os": "Microsoft Windows NT 10.0.20348.0",
+    "screen": "1024x768",
+    "windowRect": "0,0 1024x680",
+    "windowMinWidth": "1024",
+    "dpiScale": "1",
+    "runtime": "8.0.34"
+  },
+  "Items": [
+    {
+      "Name": "password fields are masked because they are password fields",
+      "Status": "pass",
+      "Statement": "A real WPF PasswordBox in a real window: the mask came from UI Automation reporting IsPassword=true for the control, and the stored frame shows the field fully black while the rest of the frame is not.",
+      "Numbers": {
+        "framesStored": 3,
+        "passwordRegionsPerFrame": 1,
+        "minBlackPercentInsidePasswordField": 100,
+        "minNonBlackPercentWholeFrame": 95.54,
+        "elementsInspectedPerFrame": 56,
+        "captureMethod": "PrintWindow(PW_RENDERFULLCONTENT)"
+      },
+      "Evidence": [
+        "frame 01: regions=1 insideBlack=100.0% frameNonBlack=95.5% (before mask 97.4%) heldTextBeforeMask=True capture=PrintWindow(PW_RENDERFULLCONTENT)",
+        "frame 02: regions=1 insideBlack=100.0% frameNonBlack=95.5% (before mask 97.4%) heldTextBeforeMask=True capture=PrintWindow(PW_RENDERFULLCONTENT)",
+        "frame 03: regions=1 insideBlack=100.0% frameNonBlack=95.5% (before mask 97.4%) heldTextBeforeMask=True capture=PrintWindow(PW_RENDERFULLCONTENT)",
+        "frame 01 region: [26,174 420x32] ControlType.Edit \u0027(unnamed)\u0027 (IsPassword=true)",
+        "frame 02 region: [26,174 420x32] ControlType.Edit \u0027(unnamed)\u0027 (IsPassword=true)",
+        "frame 03 region: [26,174 420x32] ControlType.Edit \u0027(unnamed)\u0027 (IsPassword=true)",
+        "stored as a recording: 2026-12-22\\151311_025.png (23761 bytes)"
+      ]
+    },
+    {
+      "Name": "retention deletes by deletion",
+      "Status": "pass",
+      "Statement": "Real recording files on disk, a one-day window, and the file older than the window is gone afterwards - checked with File.Exists, not inferred.",
+      "Numbers": {
+        "filesBeforeSweep": 3,
+        "filesAfterSweep": 2,
+        "deletedBySweep": 1,
+        "retentionDays": 1
+      },
+      "Evidence": [
+        "before: 151311_068.png, 031311_068.png, 151311_068.png",
+        "deleted: 151311_068.png",
+        "kept: 031311_068.png, 151311_068.png",
+        "older-than-window file exists afterwards: False",
+        "1 day accepted: True; 365 days accepted: True; 0 rejected: True; 366 rejected: True"
+      ]
+    },
+    {
+      "Name": "who may watch is proved by refusal",
+      "Status": "pass",
+      "Statement": "Three staff accounts: the owner and manager may watch, the cashier may not. The cashier\u0027s request is refused with 403 and the refusal is written to the audit file.",
+      "Numbers": {
+        "ownerStatus": 200,
+        "managerStatus": 200,
+        "cashierStatus": 403,
+        "anonymousStatus": 403,
+        "ownerFrameStatus": 200,
+        "cashierFrameStatus": 403,
+        "ownerFrameBytes": 5743,
+        "cashierRefusalsWritten": 2,
+        "auditEntries": 6
+      },
+      "Evidence": [
+        "server listening on http://127.0.0.1:47811/ (answering on this machine only (the all-interfaces prefix needs a one-off netsh urlacl))",
+        "owner /api/recordings -\u003E 200",
+        "manager /api/recordings -\u003E 200",
+        "cashier /api/recordings -\u003E 403 (refused: the owner has not given this person the watch permission)",
+        "no key /api/recordings -\u003E 403",
+        "owner /frame.png -\u003E 200, image/png, 5743 bytes",
+        "cashier /frame.png -\u003E 403",
+        "audit 15:13:11 watch_granted owner: GET /api/recordings",
+        "audit 15:13:11 watch_granted manager: GET /api/recordings",
+        "audit 15:13:11 watch_denied cashier: GET /api/recordings refused: the owner has not given this person the watch permission",
+        "audit 15:13:11 watch_denied (anonymous): GET /api/recordings refused: no watch key supplied",
+        "audit 15:13:11 watch_granted owner: GET /frame.png",
+        "audit 15:13:11 watch_denied cashier: GET /frame.png refused: the owner has not given this person the watch permission"
+      ]
+    },
+    {
+      "Name": "the phone path",
+      "Status": "not-checked",
+      "Statement": "Not checked. No phone is paired to this machine, so nothing here says whether the shop owner\u0027s phone can open the viewer. The viewer is a plain web page on the till\u0027s own address, which a phone on the same network can open, but that has not been tried.",
+      "Numbers": {},
+      "Evidence": []
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "Ofag.ScreenMonitor.Proof/1.0.0": {
+        "dependencies": {
+          "Ofag.ScreenMonitor": "1.0.0"
+        },
+        "runtime": {
+          "Ofag.ScreenMonitor.Proof.dll": {}
+        }
+      },
+      "Ofag.ScreenMonitor/1.0.0": {
+        "runtime": {
+          "Ofag.ScreenMonitor.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Ofag.ScreenMonitor.Proof/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Ofag.ScreenMonitor/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

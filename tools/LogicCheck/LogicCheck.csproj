@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Runs the portable half of the module on any machine, with no display: masking maths,
+    retention deletion, watch permissions and the viewer's refusals. It compiles the module's
+    own files rather than copies, so a change that breaks the module breaks this too.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>LogicCheck</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\src\Ofag.ScreenMonitor\RawBitmap.cs" Link="shared\RawBitmap.cs" />
+    <Compile Include="..\..\src\Ofag.ScreenMonitor\PngWriter.cs" Link="shared\PngWriter.cs" />
+    <Compile Include="..\..\src\Ofag.ScreenMonitor\ScreenMonitorOptions.cs" Link="shared\ScreenMonitorOptions.cs" />
+    <Compile Include="..\..\src\Ofag.ScreenMonitor\Masking\MaskRegion.cs" Link="shared\MaskRegion.cs" />
+    <Compile Include="..\..\src\Ofag.ScreenMonitor\Masking\FrameMasker.cs" Link="shared\FrameMasker.cs" />
+    <Compile Include="..\..\src\Ofag.ScreenMonitor\Recording\RetentionPolicy.cs" Link="shared\RetentionPolicy.cs" />
+    <Compile Include="..\..\src\Ofag.ScreenMonitor\Recording\RecordingStore.cs" Link="shared\RecordingStore.cs" />
+    <Compile Include="..\..\src\Ofag.ScreenMonitor\Security\AuditLog.cs" Link="shared\AuditLog.cs" />
+    <Compile Include="..\..\src\Ofag.ScreenMonitor\Security\WatchPermissions.cs" Link="shared\WatchPermissions.cs" />
+    <Compile Include="..\..\src\Ofag.ScreenMonitor\Server\MonitorServer.cs" Link="shared\MonitorServer.cs" />
+  </ItemGroup>
+
+</Project>

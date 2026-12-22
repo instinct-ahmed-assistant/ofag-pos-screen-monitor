@@ -1,0 +1,16 @@
+D:\a\ofag-pos-screen-monitor\ofag-pos-screen-monitor\tools\LogicCheck\bin\Release\net8.0\LogicCheck.exe
+D:\a\ofag-pos-screen-monitor\ofag-pos-screen-monitor\tools\LogicCheck\bin\Release\net8.0\LogicCheck.deps.json
+D:\a\ofag-pos-screen-monitor\ofag-pos-screen-monitor\tools\LogicCheck\bin\Release\net8.0\LogicCheck.runtimeconfig.json
+D:\a\ofag-pos-screen-monitor\ofag-pos-screen-monitor\tools\LogicCheck\bin\Release\net8.0\LogicCheck.dll
+D:\a\ofag-pos-screen-monitor\ofag-pos-screen-monitor\tools\LogicCheck\bin\Release\net8.0\LogicCheck.pdb
+D:\a\ofag-pos-screen-monitor\ofag-pos-screen-monitor\tools\LogicCheck\obj\Release\net8.0\LogicCheck.GeneratedMSBuildEditorConfig.editorconfig
+D:\a\ofag-pos-screen-monitor\ofag-pos-screen-monitor\tools\LogicCheck\obj\Release\net8.0\LogicCheck.AssemblyInfoInputs.cache
+D:\a\ofag-pos-screen-monitor\ofag-pos-screen-monitor\tools\LogicCheck\obj\Release\net8.0\LogicCheck.AssemblyInfo.cs
+D:\a\ofag-pos-screen-monitor\ofag-pos-screen-monitor\tools\LogicCheck\obj\Release\net8.0\LogicCheck.csproj.CoreCompileInputs.cache
+D:\a\ofag-pos-screen-monitor\ofag-pos-screen-monitor\tools\LogicCheck\obj\Release\net8.0\LogicCheck.sourcelink.json
+D:\a\ofag-pos-screen-monitor\ofag-pos-screen-monitor\tools\LogicCheck\obj\Release\net8.0\LogicCheck.dll
+D:\a\ofag-pos-screen-monitor\ofag-pos-screen-monitor\tools\LogicCheck\obj\Release\net8.0\refint\LogicCheck.dll
+D:\a\ofag-pos-screen-monitor\ofag-pos-screen-monitor\tools\LogicCheck\obj\Release\net8.0\LogicCheck.pdb
+D:\a\ofag-pos-screen-monitor\ofag-pos-screen-monitor\tools\LogicCheck\obj\Release\net8.0\LogicCheck.genruntimeconfig.cache
+D:\a\ofag-pos-screen-monitor\ofag-pos-screen-monitor\tools\LogicCheck\obj\Release\net8.0\ref\LogicCheck.dll
+D:\a\ofag-pos-screen-monitor\ofag-pos-screen-monitor\tools\LogicCheck\obj\Release\net8.0\LogicCheck.csproj.Up2Date

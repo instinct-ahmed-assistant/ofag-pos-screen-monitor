@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The proof harness. Not part of the shipped feature: it opens one real WPF window with a
+    real PasswordBox, runs the recorder over it, and writes the numbers to proof.json.
+    Kept in its own project so the module in src/ never depends on it.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Ofag.ScreenMonitor\Ofag.ScreenMonitor.csproj" />
+  </ItemGroup>
+
+</Project>
