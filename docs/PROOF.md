@@ -1,53 +1,74 @@
 # What is proved, and how
 
-Every claim below is produced by a run, not by reading the code. The run is
-`harness/Ofag.ScreenMonitor.Proof`, it writes `proof.json` and the frames it judged, and it
-exits non-zero if any check failed.
+Every number below was read off a real run, not inferred. The run is
+`harness/Ofag.ScreenMonitor.Proof` on a GitHub-hosted `windows-2022` machine, and its output is
+committed at `docs/proof-run/proof.json`.
 
-## 1. Passwords are masked because they are password fields
+Environment of that run: `Microsoft Windows NT 10.0.20348.0`, screen `1024x768`, the proof window
+`0,0 1024x680` at the POS's own minimum width (`MinWidth 1024`), DPI scale `1`, .NET `8.0.34`.
 
-A real WPF window, 1024 wide - the POS's own minimum width - holding a real `PasswordBox` with
-text in it. The recorder captures the window, asks UI Automation which controls report
-`IsPassword = true`, paints those rectangles black, and then measures the stored frame.
+## 1. Passwords are masked because they are password fields - PASS
 
-Pass conditions, all of which must hold on every frame:
+A real WPF window holding a real `PasswordBox` with text in it. The recorder captured the window,
+asked UI Automation which controls report `IsPassword = true`, painted those rectangles black, and
+measured the stored frames.
 
-- at least one password region was found by the `IsPassword` property;
-- every password region is **100%** black in the stored frame;
-- the rest of the frame is **more than 90%** not black, so the mask did not simply blacken
-  everything;
-- the region held visible text **before** masking, so the mask did something.
+| what | value |
+| --- | --- |
+| frames captured and measured | 3 |
+| password regions found per frame | 1 |
+| region found | `[26,174 420x32] ControlType.Edit`, reason `IsPassword=true` |
+| elements inspected per frame | 56 |
+| black inside the password field (worst frame) | **100.0 %** |
+| non-black over the whole frame (worst frame) | **95.54 %** (97.4 % before masking) |
+| region held visible text before masking | yes, on all 3 frames |
+| capture route | `PrintWindow(PW_RENDERFULLCONTENT)` |
 
-Numbers from the run are in `proof.json` under
-`password fields are masked because they are password fields`.
+No list of field names exists in the code. The mask is the control's own `IsPassword` flag.
 
-## 2. Retention deletes by deletion
+## 2. Retention deletes by deletion - PASS
 
-Three real recording files are written to disk with their own timestamps: one two days old, one
-twelve hours old, one just written. The window is set to one day and the sweep runs.
+Three real recording files on disk with their own timestamps, a one-day window, then the sweep.
 
-- the two-day-old file **no longer exists** (`File.Exists` false);
-- the twelve-hour-old and the fresh file still exist;
-- windows of 0 and 366 days are refused; 1 and 365 are accepted.
+| what | value |
+| --- | --- |
+| files before the sweep | 3 |
+| files after the sweep | 2 |
+| deleted by the sweep | 1 |
+| the older-than-window file still exists afterwards | **no** |
+| 1 day accepted, 365 days accepted | yes, yes |
+| 0 days rejected, 366 days rejected | yes, yes |
 
-## 3. Who may watch is proved by refusal
+## 3. Who may watch is proved by refusal - PASS
 
-Three staff accounts: owner and manager may watch, the cashier may not. Against the running
-viewer on the till:
+Three staff accounts against the running viewer on the till.
 
-- owner and manager get **200** for the recording list and the owner gets a PNG frame;
-- the cashier gets **403** for both;
-- a request with no key gets **403**;
-- each refusal appears in the audit file with the person and the reason.
+| request | result |
+| --- | --- |
+| owner, recording list | **200** |
+| manager, recording list | **200** |
+| cashier, recording list | **403** (`refused: the owner has not given this person the watch permission`) |
+| no key, recording list | **403** |
+| owner, live frame | **200**, `image/png`, 5743 bytes |
+| cashier, live frame | **403** |
+| refusals written to the audit file | **2** (6 audit entries in total) |
 
-## 4. The phone path
+## 4. The phone path - NOT CHECKED
 
-**Not checked.** No phone is paired to the machine that runs the proof, so nothing here says a
-phone can open the viewer. The viewer is a plain web page on the till's own address, which a
-phone on the same network can open, but that has not been tried and is not claimed.
+No phone is paired to the machine that runs the proof, so nothing here says a phone can open the
+viewer. The viewer is a plain web page on the till's own address, which a phone on the same
+network should open, but that has not been tried and is not claimed.
 
-## 5. Free
+## 5. Free - structurally true, and stated rather than proved
 
-Recordings are PNG files in a folder on the till. The viewer is an `HttpListener` in the POS
-process. There is no cloud account, no subscription, no API key and no card anywhere in the
-module, and the proof run makes no outbound network request.
+Recordings are PNG files in a folder on the till (`%LOCALAPPDATA%\OFAG-POS\recordings`). The
+viewer is an `HttpListener` inside the POS process, answering on the till's own address. There is
+no cloud account, no subscription, no API key and no card anywhere in the module, and the proof
+run makes no outbound network request. That is a property of the code, not a measurement.
+
+## What this does not say
+
+- It does not say the feature has run on the owner's till, with his window, his printer or his
+  network.
+- It does not say a phone can watch.
+- The window is the POS's minimum width, not a wide layout: the runner's desktop is `1024x768`.
