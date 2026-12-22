@@ -51,6 +51,19 @@ jobs:
           Write-Host "harness exit code: $code"
           if (Test-Path (Join-Path $out 'proof.json')) { Get-Content (Join-Path $out 'proof.json') -Raw | Write-Host }
           if (Test-Path (Join-Path $out 'crash.txt')) { Write-Host '--- crash ---'; Get-Content (Join-Path $out 'crash.txt') -Raw | Write-Host }
+          if (Test-Path (Join-Path $out 'proof.json')) {
+            $doc = Get-Content (Join-Path $out 'proof.json') -Raw | ConvertFrom-Json
+            $lines = @('### proof run', '', '| check | status | numbers |', '| --- | --- | --- |')
+            foreach ($item in $doc.Items) {
+              $nums = ($item.Numbers.PSObject.Properties | ForEach-Object { "$($_.Name)=$($_.Value)" }) -join '; '
+              $lines += "| $($item.Name) | $($item.Status) | $nums |"
+            }
+            $lines += ''
+            $lines += '```json'
+            $lines += (Get-Content (Join-Path $out 'proof.json') -Raw)
+            $lines += '```'
+            Add-Content $env:GITHUB_STEP_SUMMARY ($lines -join "`n")
+          }
           if ($code -ne 0) { exit $code }
 
       - name: keep the evidence
@@ -76,6 +89,7 @@ jobs:
           git add -A
           git -c core.autocrlf=false commit -m "Screen monitor module, proof harness, CI, and the proof run it passed"
           git log --oneline -3
-          git push origin main
-          Write-Host "push exit code: $LASTEXITCODE"
+          $push = (git push origin main 2>&1 | Out-String)
+          Write-Host $push
+          Add-Content $env:GITHUB_STEP_SUMMARY "### push result`n``````n$push``````n"
           if ($LASTEXITCODE -ne 0) { throw "the commit did not reach the branch" }
