@@ -23,7 +23,9 @@ jobs:
       - name: unpack the tree
         shell: pwsh
         run: |
-          $b64 = Get-Content payload.b64 -Raw
+          $p = Get-ChildItem 'payload*.b64' | Sort-Object LastWriteTime | Select-Object -Last 1
+          Write-Host "payload file: $($p.Name)"
+          $b64 = Get-Content $p.FullName -Raw
           [IO.File]::WriteAllBytes("$env:RUNNER_TEMP\tree.tgz", [Convert]::FromBase64String($b64))
           New-Item -ItemType Directory -Force -Path "$env:RUNNER_TEMP\tree" | Out-Null
           tar -xzf "$env:RUNNER_TEMP\tree.tgz" -C "$env:RUNNER_TEMP\tree"
