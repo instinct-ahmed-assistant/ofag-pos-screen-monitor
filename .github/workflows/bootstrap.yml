@@ -72,8 +72,10 @@ jobs:
           }
           git config user.name "ofag-build"
           git config user.email "ofag-build@users.noreply.github.com"
+          git checkout -B main
           git add -A
           git -c core.autocrlf=false commit -m "Screen monitor module, proof harness, CI, and the proof run it passed"
-          git push
+          git log --oneline -3
+          git push origin main
           Write-Host "push exit code: $LASTEXITCODE"
           if ($LASTEXITCODE -ne 0) { throw "the commit did not reach the branch" }
