@@ -1,8 +1,8 @@
 name: bootstrap
 
 # This machine has no git credentials, so the tree is carried in payload.b64 and committed
-# here by the runner. It runs when the payload changes, and can be run by hand.
-# Once the tree is in the repository this file and payload.b64 can be deleted.
+# here by the runner after it has built and proved it. It runs when the payload changes, and
+# can be run by hand. Once the tree is in the repository this file and payload.b64 can go.
 
 on:
   push:
@@ -28,18 +28,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path "$env:RUNNER_TEMP\tree" | Out-Null
           tar -xzf "$env:RUNNER_TEMP\tree.tgz" -C "$env:RUNNER_TEMP\tree"
           Get-ChildItem "$env:RUNNER_TEMP\tree" -Recurse -File | ForEach-Object { Write-Host $_.FullName.Replace("$env:RUNNER_TEMP\tree\", "") }
-
-      - name: commit the tree
-        continue-on-error: true
-        shell: pwsh
-        run: |
           Copy-Item -Path "$env:RUNNER_TEMP\tree\*" -Destination . -Recurse -Force
-          git config user.name "ofag-build"
-          git config user.email "ofag-build@users.noreply.github.com"
-          git add -A
-          git -c core.autocrlf=false commit -m "Screen monitor module, proof harness and CI"
-          git push
-          Write-Host "push exit code: $LASTEXITCODE"
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -62,7 +51,7 @@ jobs:
           Write-Host "harness exit code: $code"
           if (Test-Path (Join-Path $out 'proof.json')) { Get-Content (Join-Path $out 'proof.json') -Raw | Write-Host }
           if (Test-Path (Join-Path $out 'crash.txt')) { Write-Host '--- crash ---'; Get-Content (Join-Path $out 'crash.txt') -Raw | Write-Host }
-          exit $code
+          if ($code -ne 0) { exit $code }
 
       - name: keep the evidence
         if: always()
@@ -71,3 +60,20 @@ jobs:
           name: proof-evidence
           path: ${{ runner.temp }}/proof
           if-no-files-found: warn
+
+      - name: commit the tree and its proof
+        if: success()
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'proof'
+          if (Test-Path (Join-Path $out 'proof.json')) {
+            New-Item -ItemType Directory -Force -Path 'docs/proof-run' | Out-Null
+            Copy-Item (Join-Path $out 'proof.json') 'docs/proof-run/proof.json' -Force
+          }
+          git config user.name "ofag-build"
+          git config user.email "ofag-build@users.noreply.github.com"
+          git add -A
+          git -c core.autocrlf=false commit -m "Screen monitor module, proof harness, CI, and the proof run it passed"
+          git push
+          Write-Host "push exit code: $LASTEXITCODE"
+          if ($LASTEXITCODE -ne 0) { throw "the commit did not reach the branch" }
